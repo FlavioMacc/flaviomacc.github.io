@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.flavio.cardcrawl",
+      "sha256_cert_fingerprints": [
+        "43:EC:EE:A8:95:44:43:8C:18:B3:98:05:43:D0:3D:D1:9D:54:B7:C9:53:3E:DA:4B:AB:BB:B0:07:C6:AD:03:44"
+      ]
+    }
+  }
+]

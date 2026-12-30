@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Cardeon Crawler</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#7a3b2c,#35101f 60%,#220612);background-color:#35101f;color:#f6e9d2;font:18px/1.4 Georgia,serif;text-align:center}main{max-width:420px;padding:24px}h1{font-size:36px;margin:0 0 8px}a,button{display:block;box-sizing:border-box;width:100%;margin:12px 0;padding:15px;border:0;border-radius:14px;font:700 20px Georgia,serif;text-decoration:none;background:#5fd6c4;color:#2a0d18}.b{background:#55213a;color:#f6e9d2}[hidden]{display:none}p{margin:10px 0}</style></head>
+<body><main><h1>Cardeon Crawler</h1><p id="p"></p><a id="o" hidden></a><a id="s" class="b" hidden></a><button id="c" class="b" hidden></button><p id="q"></p></main>
+<script>
+// Pagina di riserva: con il gioco installato e l'indirizzo verificato, Android apre il gioco e questa pagina non si vede.
+// Il codice sta dopo il #: non viene mai mandato al sito.
+var STORE = ''; // a gioco pubblicato: 'https://play.google.com/store/apps/details?id=it.flavio.cardeoncrawler'
+var TX = {
+  it: ['Un amico ti aspetta nel dungeon.', 'Apri il gioco', 'Scarica il gioco', 'Copia il codice', 'Copiato: ora apri il gioco, Multiplayer.', 'Se non hai ancora il gioco, installalo e poi tocca di nuovo il link. Serve un telefono Android.', 'Questo link non contiene un invito.'],
+  en: ['A friend is waiting for you in the dungeon.', 'Open the game', 'Get the game', 'Copy the code', 'Copied: now open the game, Multiplayer.', 'If you don’t have the game yet, install it and tap the link again. An Android phone is needed.', 'This link has no invite.'],
+  es: ['Un amigo te espera en la mazmorra.', 'Abrir el juego', 'Descargar el juego', 'Copiar el código', 'Copiado: ahora abre el juego, Multijugador.', 'Si aún no tienes el juego, instálalo y toca otra vez el enlace. Hace falta un teléfono Android.', 'Este enlace no contiene una invitación.'],
+  fr: ['Un ami t’attend dans le donjon.', 'Ouvrir le jeu', 'Télécharger le jeu', 'Copier le code', 'Copié : ouvre maintenant le jeu, Multijoueur.', 'Si tu n’as pas encore le jeu, installe-le puis touche à nouveau le lien. Il faut un téléphone Android.', 'Ce lien ne contient pas d’invitation.'],
+  de: ['Im Verlies wartet jemand auf dich.', 'Spiel öffnen', 'Spiel laden', 'Code kopieren', 'Kopiert: Öffne jetzt das Spiel, Mehrspieler.', 'Falls du das Spiel noch nicht hast, installiere es und tippe erneut auf den Link. Du brauchst ein Android-Handy.', 'Dieser Link enthält keine Einladung.'],
+  pt: ['Um amigo espera você na masmorra.', 'Abrir o jogo', 'Baixar o jogo', 'Copiar o código', 'Copiado: agora abra o jogo, Multijogador.', 'Se ainda não tem o jogo, instale e toque no link de novo. É preciso um celular Android.', 'Este link não contém um convite.'],
+  ru: ['Друг ждёт тебя в подземелье.', 'Открыть игру', 'Скачать игру', 'Скопировать код', 'Скопировано: теперь открой игру.', 'Если игры ещё нет, установи её и снова нажми на ссылку. Нужен телефон Android.', 'В этой ссылке нет приглашения.'],
+  zh: ['朋友正在地下城等你。', '打开游戏', '下载游戏', '复制代码', '已复制：现在打开游戏。', '还没有游戏？安装后再次点按链接。需要安卓手机。', '此链接不含邀请。'],
+  ja: ['友だちがダンジョンで待っています。', 'ゲームを開く', 'ゲームを入手', 'コードをコピー', 'コピーしました。ゲームを開いてください。', 'まだゲームがない場合は、インストールしてからもう一度リンクをタップしてください。Android端末が必要です。', 'このリンクに招待は含まれていません。'],
+  hi: ['एक दोस्त कालकोठरी में आपका इंतज़ार कर रहा है।', 'खेल खोलें', 'खेल डाउनलोड करें', 'कोड कॉपी करें', 'कॉपी हो गया: अब खेल खोलें।', 'अगर खेल नहीं है तो इंस्टॉल करें और लिंक फिर छुएँ। Android फ़ोन चाहिए।', 'इस लिंक में कोई न्योता नहीं है।'],
+  ar: ['صديق ينتظرك في الزنزانة.', 'افتح اللعبة', 'نزّل اللعبة', 'انسخ الرمز', 'تم النسخ: افتح اللعبة الآن.', 'إن لم تكن اللعبة لديك فثبّتها ثم المس الرابط من جديد. يلزم هاتف Android.', 'هذا الرابط لا يحتوي على دعوة.']};
+var l = (navigator.language || 'en').slice(0, 2), t = TX[l] || TX.en, $ = function (i) { return document.getElementById(i); }, m = location.hash.match(/^#(CC[IR][A-Za-z0-9_-]{70,900})$/);
+document.documentElement.lang = TX[l] ? l : 'en'; if (l === 'ar') document.body.dir = 'rtl';
+if (STORE) { $('s').hidden = false; $('s').href = STORE; $('s').textContent = t[2]; }
+if (!m) $('p').textContent = t[6]; else {
+  $('p').textContent = t[0]; $('q').textContent = t[5];
+  if (/Android/.test(navigator.userAgent)) { $('o').hidden = false; $('o').textContent = t[1]; $('o').href = 'intent://invito/' + m[1] + '#Intent;scheme=cardeon;end'; }
+  $('c').hidden = false; $('c').textContent = t[3]; $('c').onclick = function () { navigator.clipboard.writeText(m[1]).then(function () { $('q').textContent = t[4]; }); };
+}
+</script></body></html>
