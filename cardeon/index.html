@@ -4,25 +4,25 @@
 <script>
 // Pagina di riserva: con il gioco installato e l'indirizzo verificato, Android apre il gioco e questa pagina non si vede.
 // Il codice sta dopo il #: non viene mai mandato al sito.
-var STORE = ''; // a gioco pubblicato: 'https://play.google.com/store/apps/details?id=it.flavio.cardeoncrawler'
+var STORE = 'https://play.google.com/store/apps/details?id=it.flavio.cardeoncrawler';
 var TX = {
-  it: ['Un amico ti aspetta nel dungeon.', 'Apri il gioco', 'Scarica il gioco', 'Copia il codice', 'Copiato: ora apri il gioco, Multiplayer.', 'Se non hai ancora il gioco, installalo e poi tocca di nuovo il link. Serve un telefono Android.', 'Questo link non contiene un invito.'],
-  en: ['A friend is waiting for you in the dungeon.', 'Open the game', 'Get the game', 'Copy the code', 'Copied: now open the game, Multiplayer.', 'If you don’t have the game yet, install it and tap the link again. An Android phone is needed.', 'This link has no invite.'],
-  es: ['Un amigo te espera en la mazmorra.', 'Abrir el juego', 'Descargar el juego', 'Copiar el código', 'Copiado: ahora abre el juego, Multijugador.', 'Si aún no tienes el juego, instálalo y toca otra vez el enlace. Hace falta un teléfono Android.', 'Este enlace no contiene una invitación.'],
-  fr: ['Un ami t’attend dans le donjon.', 'Ouvrir le jeu', 'Télécharger le jeu', 'Copier le code', 'Copié : ouvre maintenant le jeu, Multijoueur.', 'Si tu n’as pas encore le jeu, installe-le puis touche à nouveau le lien. Il faut un téléphone Android.', 'Ce lien ne contient pas d’invitation.'],
-  de: ['Im Verlies wartet jemand auf dich.', 'Spiel öffnen', 'Spiel laden', 'Code kopieren', 'Kopiert: Öffne jetzt das Spiel, Mehrspieler.', 'Falls du das Spiel noch nicht hast, installiere es und tippe erneut auf den Link. Du brauchst ein Android-Handy.', 'Dieser Link enthält keine Einladung.'],
-  pt: ['Um amigo espera você na masmorra.', 'Abrir o jogo', 'Baixar o jogo', 'Copiar o código', 'Copiado: agora abra o jogo, Multijogador.', 'Se ainda não tem o jogo, instale e toque no link de novo. É preciso um celular Android.', 'Este link não contém um convite.'],
-  ru: ['Друг ждёт тебя в подземелье.', 'Открыть игру', 'Скачать игру', 'Скопировать код', 'Скопировано: теперь открой игру.', 'Если игры ещё нет, установи её и снова нажми на ссылку. Нужен телефон Android.', 'В этой ссылке нет приглашения.'],
-  zh: ['朋友正在地下城等你。', '打开游戏', '下载游戏', '复制代码', '已复制：现在打开游戏。', '还没有游戏？安装后再次点按链接。需要安卓手机。', '此链接不含邀请。'],
-  ja: ['友だちがダンジョンで待っています。', 'ゲームを開く', 'ゲームを入手', 'コードをコピー', 'コピーしました。ゲームを開いてください。', 'まだゲームがない場合は、インストールしてからもう一度リンクをタップしてください。Android端末が必要です。', 'このリンクに招待は含まれていません。'],
-  hi: ['एक दोस्त कालकोठरी में आपका इंतज़ार कर रहा है।', 'खेल खोलें', 'खेल डाउनलोड करें', 'कोड कॉपी करें', 'कॉपी हो गया: अब खेल खोलें।', 'अगर खेल नहीं है तो इंस्टॉल करें और लिंक फिर छुएँ। Android फ़ोन चाहिए।', 'इस लिंक में कोई न्योता नहीं है।'],
-  ar: ['صديق ينتظرك في الزنزانة.', 'افتح اللعبة', 'نزّل اللعبة', 'انسخ الرمز', 'تم النسخ: افتح اللعبة الآن.', 'إن لم تكن اللعبة لديك فثبّتها ثم المس الرابط من جديد. يلزم هاتف Android.', 'هذا الرابط لا يحتوي على دعوة.']};
-var l = (navigator.language || 'en').slice(0, 2), t = TX[l] || TX.en, $ = function (i) { return document.getElementById(i); }, m = location.hash.match(/^#(CC[IR][A-Za-z0-9_-]{70,900})$/);
+  it: ['Un amico ti aspetta nel dungeon.', 'Apri il gioco', 'Scarica il gioco', 'Copia il codice', 'Copiato: ora apri il gioco, Multiplayer.', 'Se non hai ancora il gioco, installalo e poi tocca di nuovo il link. Serve un telefono Android.', 'Questo link non contiene un invito.', 'Un amico ti fa vedere la sua partita.'],
+  en: ['A friend is waiting for you in the dungeon.', 'Open the game', 'Get the game', 'Copy the code', 'Copied: now open the game, Multiplayer.', 'If you don’t have the game yet, install it and tap the link again. An Android phone is needed.', 'This link has no invite.', 'A friend wants to show you a game.'],
+  es: ['Un amigo te espera en la mazmorra.', 'Abrir el juego', 'Descargar el juego', 'Copiar el código', 'Copiado: ahora abre el juego, Multijugador.', 'Si aún no tienes el juego, instálalo y toca otra vez el enlace. Hace falta un teléfono Android.', 'Este enlace no contiene una invitación.', 'Un amigo quiere enseñarte su partida.'],
+  fr: ['Un ami t’attend dans le donjon.', 'Ouvrir le jeu', 'Télécharger le jeu', 'Copier le code', 'Copié : ouvre maintenant le jeu, Multijoueur.', 'Si tu n’as pas encore le jeu, installe-le puis touche à nouveau le lien. Il faut un téléphone Android.', 'Ce lien ne contient pas d’invitation.', 'Un ami te montre sa partie.'],
+  de: ['Im Verlies wartet jemand auf dich.', 'Spiel öffnen', 'Spiel laden', 'Code kopieren', 'Kopiert: Öffne jetzt das Spiel, Mehrspieler.', 'Falls du das Spiel noch nicht hast, installiere es und tippe erneut auf den Link. Du brauchst ein Android-Handy.', 'Dieser Link enthält keine Einladung.', 'Jemand möchte dir ein Spiel zeigen.'],
+  pt: ['Um amigo espera você na masmorra.', 'Abrir o jogo', 'Baixar o jogo', 'Copiar o código', 'Copiado: agora abra o jogo, Multijogador.', 'Se ainda não tem o jogo, instale e toque no link de novo. É preciso um celular Android.', 'Este link não contém um convite.', 'Um amigo quer mostrar a partida dele.'],
+  ru: ['Друг ждёт тебя в подземелье.', 'Открыть игру', 'Скачать игру', 'Скопировать код', 'Скопировано: теперь открой игру.', 'Если игры ещё нет, установи её и снова нажми на ссылку. Нужен телефон Android.', 'В этой ссылке нет приглашения.', 'Друг показывает тебе свою игру.'],
+  zh: ['朋友正在地下城等你。', '打开游戏', '下载游戏', '复制代码', '已复制：现在打开游戏。', '还没有游戏？安装后再次点按链接。需要安卓手机。', '此链接不含邀请。', '朋友想给你看一局游戏。'],
+  ja: ['友だちがダンジョンで待っています。', 'ゲームを開く', 'ゲームを入手', 'コードをコピー', 'コピーしました。ゲームを開いてください。', 'まだゲームがない場合は、インストールしてからもう一度リンクをタップしてください。Android端末が必要です。', 'このリンクに招待は含まれていません。', '友だちがプレイを見せてくれます。'],
+  hi: ['एक दोस्त कालकोठरी में आपका इंतज़ार कर रहा है।', 'खेल खोलें', 'खेल डाउनलोड करें', 'कोड कॉपी करें', 'कॉपी हो गया: अब खेल खोलें।', 'अगर खेल नहीं है तो इंस्टॉल करें और लिंक फिर छुएँ। Android फ़ोन चाहिए।', 'इस लिंक में कोई न्योता नहीं है।', 'एक दोस्त आपको अपना खेल दिखाना चाहता है।'],
+  ar: ['صديق ينتظرك في الزنزانة.', 'افتح اللعبة', 'نزّل اللعبة', 'انسخ الرمز', 'تم النسخ: افتح اللعبة الآن.', 'إن لم تكن اللعبة لديك فثبّتها ثم المس الرابط من جديد. يلزم هاتف Android.', 'هذا الرابط لا يحتوي على دعوة.', 'صديق يريد أن يريك لعبته.']};
+var l = (navigator.language || 'en').slice(0, 2), t = TX[l] || TX.en, $ = function (i) { return document.getElementById(i); }, m = location.hash.match(/^#(CC(?:[IR][A-Za-z0-9_-]{70,900}|P[A-Za-z0-9_-]{30,9000}))$/);
 document.documentElement.lang = TX[l] ? l : 'en'; if (l === 'ar') document.body.dir = 'rtl';
 if (STORE) { $('s').hidden = false; $('s').href = STORE; $('s').textContent = t[2]; }
 if (!m) $('p').textContent = t[6]; else {
-  $('p').textContent = t[0]; $('q').textContent = t[5];
+  var rp = m[1][2] === 'P'; $('p').textContent = t[rp ? 7 : 0]; $('q').textContent = t[5];
   if (/Android/.test(navigator.userAgent)) { $('o').hidden = false; $('o').textContent = t[1]; $('o').href = 'intent://invito/' + m[1] + '#Intent;scheme=cardeon;end'; }
-  $('c').hidden = false; $('c').textContent = t[3]; $('c').onclick = function () { navigator.clipboard.writeText(m[1]).then(function () { $('q').textContent = t[4]; }); };
+  $('c').hidden = false; $('c').textContent = t[3]; $('c').onclick = function () { navigator.clipboard.writeText(m[1]).then(function () { $('q').textContent = rp ? '✓' : t[4]; }); };
 }
 </script></body></html>
